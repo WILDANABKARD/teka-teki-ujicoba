@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teka-Teki</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+.monkey-box{
+    margin-top:20px;
+    padding:20px;
+    border-radius:20px;
+    background:#fff5f5;
+    border:2px solid #ffb3b3;
+    display:flex;
+    gap:20px;
+    align-items:center;
+    animation:showMonkey .4s ease;
+}
+
+.monkey-box img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.monkey-text h3{
+    color:#e63946;
+    margin-bottom:10px;
+    font-size: 18px;
+}
+
+.monkey-text p{
+    color:#555;
+    font-family: 14px;
+}
+
+@keyframes showMonkey{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.next-btn{
+    margin-top:15px;
+    background:#ff1493;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+}
+body{
+
+    margin:0;
+    min-height:100vh;
+padding: 10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+    background:#f6d3e8;
+}
+
+
+/* Bunga Mengambang */
+.flower{
+    position:fixed;
+    top:-50px;
+    font-size:22px;
+    animation:fall linear infinite;
+    opacity:.8;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(120vh) rotate(360deg);
+    }
+}
+
+/* Gunung */
+.mountains{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url("bukit-pastel.png") center bottom/cover no-repeat;
+    z-index:-2;
+}
+
+
+/* Container */
+.container{
+     min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 0 180px;
+}
+
+.card{
+
+
+    position:relative;
+
+    width:min(92%,600px);
+max-width: 600px;
+    z-index:100;
+max-height: 65vh;
+    margin:0;
+overflow-y: auto;
+margin-bottom: 120px;
+
+    background:rgba(255, 255, 255, 0.9);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:14px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+h1{
+    font-size: 24px;
+    text-align:center;
+    color:#d63384;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size: 14px;
+    text-align:center;
+    color:#666;
+    margin-bottom:15px;
+}
+
+.progress{
+    width:100%;
+    height:15px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#ff69b4,#ff1493);
+    transition:.5s;
+}
+
+.question{
+    font-size:17px;
+    font-weight:bold;
+    color:#444;
+    margin-bottom:12px;
+}
+
+.options{
+    display:grid;
+    gap:12px;
+}
+
+.option{
+    width: 100%;
+    border: none;
+    padding:10px;
+    border-radius:15px;
+    cursor:pointer;
+    background:#ffe4ec;
+    transition:.3s;
+    font-size:14px;
+    box-sizing: border-box;
+}
+
+.option:hover{
+    background:#ffb6c1;
+    transform:translateY(-3px);
+}
+
+.feedback{
+    text-align:center;
+    margin-top:20px;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.correct{
+    color:green;
+}
+
+.wrong{
+    color:red;
+}
+
+.result{
+    text-align:center;
+}
+
+.result h2{
+    color:#d63384;
+    margin-bottom:15px;
+}
+
+.result p{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.restart{
+    background:#ff1493;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:17px;
+}
+
+.heart{
+    font-size:13px;
+    animation:pulse 1s infinite;
+}
+.music-player{
+
+    position:fixed;
+    top:auto;
+    right:20px;
+left: auto;
+    width:240px;
+bottom: 20px;
+    padding:8px 10px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.22);
+
+    backdrop-filter:blur(18px);
+
+    border:2px solid rgba(255,255,255,.35);
+
+    box-shadow:
+        0 15px 35px rgba(255,20,147,.25),
+        inset 0 0 10px rgba(255,255,255,.3);
+
+    z-index:999;
+}
+
+.music-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-bottom:8px;
+}
+
+.music-icon{
+
+    width:38px;
+    height:38px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    font-size:20px;
+
+    background:linear-gradient(135deg,#ff4da6,#ff80bf);
+
+    color:white;
+
+    animation:spin 8s linear infinite;
+
+    box-shadow:0 0 20px #ff69b4;
+}
+
+.music-info h4{
+
+    color:white;
+
+    margin:0;
+
+    font-size:12px;
+}
+
+.music-info small{
+
+    color:#fff;
+font-size: 10px;
+    opacity:.8;
+}
+
+.play-btn{
+
+    width:100%;
+
+    padding:8px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff1493,
+    #ff69b4);
+
+    transition:.35s;
+}
+
+.play-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 8px 20px #ff69b4;
+}
+
+.volume-card{
+
+    margin-top:8px;
+
+    background:rgba(255,255,255,.18);
+
+    border-radius:12px;
+
+    padding:8px;
+}
+
+.volume-text{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:6px;
+font-size: 11px;
+    color:white;
+
+    font-weight:bold;
+}
+
+#volumeControl{
+
+    width:100%;
+
+    height:6px;
+
+    appearance:none;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+    90deg,
+    #ff1493,
+    #ff69b4,
+    #ffd166);
+}
+
+#volumeControl::-webkit-slider-thumb{
+
+    appearance:none;
+
+    width:16px;
+
+    height:16px;
+
+    border-radius:50%;
+
+    background:white;
+
+    border:3px solid #ff1493;
+
+    cursor:pointer;
+
+    box-shadow:0 0 15px #ff1493;
+}
+.cloud{
+
+    position:fixed;
+
+    font-size:45px;
+
+    z-index:-1;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    filter:drop-shadow(0 8px 15px rgba(0,0,0,.15));
+}
+
+.cloud{
+    position:fixed;
+    top:0;
+    font-size:45px;
+    pointer-events:none;
+}
+
+.cloud.left{
+    left:-180px;
+    animation:cloudLeft 12s linear forwards;
+}
+
+.cloud.right{
+    right:-180px;
+    animation:cloudRight 12s linear forwards;
+}
+
+@keyframes cloudLeft{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    50%{
+        transform:translateX(calc(50vw + 180px));
+    }
+
+    100%{
+        transform:translateX(calc(100vw + 360px));
+    }
+
+}
+
+@keyframes cloudRight{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    50%{
+        transform:translateX(calc(-50vw - 180px));
+    }
+
+    100%{
+        transform:translateX(calc(-100vw - 360px));
+    }
+
+}
+
+.cloud-hit{
+
+    position:fixed;
+
+    font-size:45px;
+
+    animation:boom .8s ease-out forwards;
+
+    pointer-events:none;
+}
+
+@keyframes boom{
+
+    from{
+
+        transform:scale(.3);
+
+        opacity:0;
+
+    }
+
+    50%{
+
+        transform:scale(1.4);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:scale(2);
+
+        opacity:0;
+
+    }
+
+}
+@keyframes spin{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+@keyframes pulse{
+    50%{
+        transform:scale(1.2);
+    }
+}
+.heart-bg{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    animation:fly 12s linear forwards;
+
+    pointer-events:none;
+}
+
+@keyframes fly{
+
+    from{
+
+        transform:translateY(0) rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-120vh) rotate(360deg);
+
+        opacity:0;
+
+    }
+}
+.ribbon{
+    font-size: 14px;
+    display:inline-block;
+    padding:6px 15px;
+    margin-bottom:15px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff6fb5,#ff9ecf);
+    color:#fff;
+    font-weight:bold;
+    box-shadow:0 8px 20px rgba(255,105,180,.3);
+    animation:ribbonFloat 2s ease-in-out infinite;
+}
+
+@keyframes ribbonFloat{
+    50%{
+        transform:translateY(-4px);
+    }
+}
+
+
+.card-icon{
+    position:absolute;
+    font-size:28px;
+    animation:jump 2s infinite;
+}
+
+.tl{top:15px;left:15px;}
+.tr{top:15px;right:15px;}
+.bl{bottom:15px;left:15px;}
+.br{bottom:15px;right:15px;}
+
+@keyframes jump{
+    50%{
+        transform:translateY(-6px) rotate(10deg);
+    }
+}
+.card::before,
+.card::after{
+
+    content:"💖";
+
+    position:absolute;
+
+    font-size:24px;
+
+    opacity:.25;
+
+    animation:floatHeart 5s infinite;
+}
+
+.card::before{
+    left:30px;
+    bottom:40px;
+}
+
+.card::after{
+    right:40px;
+    top:80px;
+    animation-delay:2s;
+}
+
+@keyframes floatHeart{
+
+    50%{
+        transform:translateY(-15px) scale(1.2);
+    }
+
+}
+.card:hover{
+
+    box-shadow:
+        0 0 25px #ff8ec7,
+        0 0 50px #ffd3e8;
+
+    transform:scale(1.02);
+}
+@keyframes cardIdle{
+
+25%{
+
+transform:rotate(.5deg);
+
+}
+
+75%{
+
+transform:rotate(-.5deg);
+
+}
+
+}
+.name-card{
+
+    position:fixed;
+
+  left:8px;
+
+top:8px;
+
+padding:10px 14px;
+
+transform:scale(.72);
+
+transform-origin:top left;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px 18px;
+
+    background:rgba(255,255,255,.22);
+
+    backdrop-filter:blur(18px);
+
+    border:2px solid rgba(255,255,255,.35);
+
+    border-radius:25px;
+
+    box-shadow:
+        0 12px 30px rgba(255,105,180,.25);
+
+    overflow:hidden;
+
+    z-index:999;
+
+    animation:floatCard 3s ease-in-out infinite;
+}
+
+.avatar{
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff69b4,
+        #ffb6d9);
+
+    animation:avatarSpin 8s linear infinite;
+}
+
+.name-info h3{
+
+    margin:0;
+
+    color:white;
+
+    font-size:18px;
+
+    text-shadow:0 0 10px pink;
+}
+
+.hello{
+
+    color:white;
+
+    font-size:12px;
+
+    opacity:.9;
+}
+
+.online-dot{
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:#00ff7f;
+
+    box-shadow:
+    0 0 10px #00ff7f,
+    0 0 20px #00ff7f;
+
+    animation:pulse 1.2s infinite;
+}
+
+.name-card::before{
+
+    content:"✨";
+
+    position:absolute;
+
+    top:5px;
+    right:12px;
+
+    animation:shine 2s infinite;
+}
+
+.name-card::after{
+
+    content:"💖";
+
+    position:absolute;
+
+    bottom:5px;
+    left:15px;
+
+    font-size:16px;
+
+    animation:heartFloat 2.5s infinite;
+}
+
+@keyframes pulse{
+
+    50%{
+
+        transform:scale(1.4);
+
+        opacity:.5;
+
+    }
+
+}
+
+@keyframes avatarSpin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes floatCard{
+
+    50%{
+
+        transform:translateY(-5px);
+
+    }
+
+}
+
+@keyframes shine{
+
+    50%{
+
+        transform:scale(1.4);
+
+        opacity:.4;
+
+    }
+
+}
+
+@keyframes heartFloat{
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+}
+
+@media (max-width:768px){
+    /* CSS khusus perangkat sentuh (HP/tablet) */
+
+
+    .name-card{
+        transform:scale(.60);
+        transform-origin:top left;
+    }
+
+    .card{
+        width:90%;
+        padding:10px;
+        max-height: 80vh;
+        margin-bottom: 140px;
+        overflow-y: auto;
+        max-width: 600px;
+        transform:translateY(40px) scale(.90);
+        transform-origin: center;
+
+
+    }
+
+    .music-player{
+        width:170px;
+        right:6px;
+        bottom:6px;
+        transform:scale(.75);
+        transform-origin:bottom right;
+    }
+      .question{
+        font-size:15px;
+        margin-bottom: 10px;
+    }
+
+    .option{
+        padding:8px;
+        font-size:13px;
+    }
+
+    .container{
+        padding:30px 0 170px;
+    }
+
+    .subtitle{
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.progress{
+    height:12px;
+    margin-bottom:10px;
+}
+
+.ribbon{
+    font-size:12px;
+    padding:5px 12px;
+}
+}
+
+
+</style>
+</head>
+<body>
+<!-- Musik -->
+<audio id="bgMusic" loop>
+    <source src="bestpart.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-player">
+
+    <div class="music-header">
+        <div class="music-icon">🎵</div>
+
+        <div class="music-info">
+            <h4>Best Part</h4>
+            <small>Favorite You 💕</small>
+        </div>
+    </div>
+
+    <button id="musicBtn" class="play-btn">
+        ▶ Putar Lagu
+    </button>
+
+    <div class="volume-card">
+
+        <div class="volume-text">
+            <span>🔊 Volume</span>
+            <span id="volumeValue">50%</span>
+        </div>
+
+        <input
+            type="range"
+            id="volumeControl"
+            min="0"
+            max="100"
+            value="50">
+
+    </div>
+
+</div>
+</div>
+<div class="mountains">
+
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="ribbon">💖 Teka-Teki Cinta 💖</div>
+        <p class="subtitle">
+            Di antara bunga yang bermekaran dan cinta gatel ini,
+            bisakah kamu menjawab teka-teki ku ini?
+        </p>
+<span class="card-icon tr">🧸</span>
+<span class="card-icon bl">🐰</span>
+<span class="card-icon br">💖</span>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="quiz"></div>
+
+    </div>
+   
+</div>
+<div class="name-card">
+
+    <div class="avatar">
+        💙
+    </div>
+
+    <div class="name-info">
+
+        <span class="hello">
+            Dibuat Oleh
+        </span>
+
+        <h3>Wiliam Abkar</h3>
+
+    </div>
+
+    <div class="online-dot"></div>
+
+</div>
+<script>
+const questions = [
+{
+q:"Apa yang semakin bertambah ketika dibagi kepada orang yang dicintai?",
+options:["Uang","Kasih Sayang","Rahasia","Umur"],
+answer:1
+},
+{
+q:"Aku tak terlihat, tapi bisa membuat hati berdebar. Siapakah aku?",
+options:["Cinta","Ujian","Hantu","Kentut"],
+answer:1
+},
+{
+q:"APA KAMU MENCINTAIKU?",
+options:["Mungkin","Iya","Tidak","Rahasia"],
+answer:1
+},
+{
+q:"AAHHH MASAA?, PASTI BOHONNGK",
+options:["Ngakk","Iya Deng","Mbuhlah","Kepo"],
+answer:0
+},
+{
+q:"Jika cinta adalah perjalanan, apa yang paling penting?",
+options:["Kesetiaan","Kemewahan","Kecepatan","Popularitas"],
+answer:0
+}
+];
+
+let current = 0;
+let score = 0;
+
+const quiz = document.getElementById("quiz");
+const progressBar = document.getElementById("progressBar");
+
+function updateProgress(){
+    progressBar.style.width =
+    ((current)/questions.length)*100 + "%";
+}
+
+function showQuestion(){
+
+    updateProgress();
+
+    const q = questions[current];
+
+    quiz.innerHTML = `
+        <div class="question">${q.q}</div>
+        <div class="options">
+        ${q.options.map((op,i)=>`
+            <button class="option"
+            onclick="checkAnswer(${i})">
+            ${op}
+            </button>
+        `).join("")}
+        </div>
+        <div id="feedback" class="feedback"></div>
+    `;
+}
+function nextQuestion(){
+    current++;
+
+    if(current < questions.length){
+        showQuestion();
+    }else{
+        showResult();
+    }
+}
+function showResult(){
+
+    progressBar.style.width="100%";
+
+    let message;
+
+    if(score===5){
+        message="JOS BOJOKU! 💕";
+    }
+    else if(score>=3){
+        message="MANTAP LEK 🌷";
+    }
+    else{
+        message="IJOLKE TEMPE 🌼";
+    }
+
+    quiz.innerHTML = `
+        <div class="result">
+            <div class="heart">💖</div>
+            <h2>Selesai!</h2>
+            <p>Skor Kamu: ${score}/${questions.length}</p>
+            <p>${message}</p>
+            <button class="restart"
+            onclick="restartQuiz()">
+            Main Lagi
+            </button>
+        </div>
+    `;
+}
+
+function restartQuiz(){
+    current=0;
+    score=0;
+    showQuestion();
+}
+
+showQuestion();
+
+/* Bunga Animasi */
+function createFlower(){
+    const flower =
+    document.createElement("div");
+
+    flower.classList.add("flower");
+    flower.innerHTML =
+    ["🌸","🌺","🌷","🌹"][Math.floor(Math.random()*4)];
+
+    flower.style.left =
+    Math.random()*100 + "vw";
+
+    flower.style.animationDuration =
+    (5 + Math.random()*5)+"s";
+
+    flower.style.fontSize =
+    (20 + Math.random()*20)+"px";
+
+    document.body.appendChild(flower);
+
+    setTimeout(()=>{
+        flower.remove();
+    },10000);
+}
+setInterval(createFlower,500);
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.innerHTML=["💖","💕","💗","💝"][Math.floor(Math.random()*4)];
+
+    heart.className="heart-bg";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),12000);
+
+}
+
+setInterval(createHeart,350);
+
+function createFunnyCloud(){
+
+    const top = Math.random()*180 + 20;
+
+    const leftCloud = document.createElement("div");
+    leftCloud.className = "cloud left";
+    leftCloud.innerHTML = Math.random()>0.5 ? "☁️" : "🌥️";
+    leftCloud.style.top = top + "px";
+
+    const rightCloud = document.createElement("div");
+    rightCloud.className = "cloud right";
+    rightCloud.innerHTML = Math.random()>0.5 ? "☁️" : "⛅";
+    rightCloud.style.top = top + "px";
+
+    document.body.appendChild(leftCloud);
+    document.body.appendChild(rightCloud);
+
+    // Efek tabrakan
+    setTimeout(()=>{
+
+        const boom=document.createElement("div");
+
+        boom.className="cloud-hit";
+
+        boom.style.left="50%";
+        boom.style.top=(top+20)+"px";
+
+        boom.innerHTML=[
+            "💥",
+            "😂",
+            "💖",
+            "✨",
+            "☁️"
+        ][Math.floor(Math.random()*5)];
+
+        document.body.appendChild(boom);
+
+        setTimeout(()=>boom.remove(),800);
+
+    },6300);
+
+    setTimeout(()=>{
+
+        leftCloud.remove();
+        rightCloud.remove();
+
+    },14000);
+
+}
+
+setInterval(createFunnyCloud,6000);
+
+function checkAnswer(index){
+const q = questions[current];
+if (typeof saveAnswer === "function") {
+    saveAnswer({
+        question: q.q,
+        selectedAnswer: q.options[index],
+        correctAnswer: q.options[q.answer],
+        isCorrect: index === q.answer,
+        questionNumber: current + 1
+    });
+}
+
+    if(index === q.answer){
+
+        score++;
+
+        quiz.innerHTML = `
+            <div class="feedback correct">
+                <h2>💖 Jawaban Benar!</h2>
+                <p>Kamu memang jago soal cinta 🌹</p>
+            </div>
+        `;
+
+        setTimeout(()=>{
+            current++;
+
+            if(current < questions.length){
+                showQuestion();
+            }else{
+                showResult();
+            }
+        },1500);
+
+    }else{
+
+        quiz.innerHTML = `
+            <div class="question">${q.q}</div>
+
+            <div class="monkey-box">
+
+                <img src="monyet.jpg" alt="Monyet">
+
+                <div class="monkey-text">
+                    <h3>❌ Waduh, Jawaban Salah!</h3>
+
+                    <p>
+                    Monyetnya bilang:
+                    "Coba lagi dong, kamu pasti bisa! 🐵"
+                    </p>
+
+                    <button
+                    class="next-btn"
+                    onclick="nextQuestion()">
+                    Lanjut Soal Berikutnya
+                    </button>
+                </div>
+
+            </div>
+        `;
+    }
+}
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+const volumeControl = document.getElementById("volumeControl");
+const volumeValue = document.getElementById("volumeValue");
+
+music.volume = 0.5;
+musicBtn.addEventListener("click", () => {
+
+    if(music.paused){
+        music.play();
+        musicBtn.innerHTML = "⏸ Pause Musik";
+    }else{
+        music.pause();
+        musicBtn.innerHTML = "🎵 Putar Musik";
+    }
+
+});
+volumeControl.addEventListener("input", function(){
+
+    music.volume = this.value / 100;
+
+    volumeValue.innerHTML = this.value + "%";
+
+});
+// Berhenti saat tab disembunyikan
+document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+        music.pause();
+        musicBtn.innerHTML = "▶ Putar Lagu";
+    }
+
+});
+// Berhenti saat halaman ditutup / refresh
+window.addEventListener("beforeunload", () => {
+
+    music.pause();
+    music.currentTime = 0;
+
+});
+</script>
+<script type="module" src="firebase.js">
+
+</script>
+</body>
+</html>
